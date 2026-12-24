@@ -1,0 +1,5 @@
+CREATE DATABASE BananaRik;
+GO
+
+USE BananaRik;
+GO
