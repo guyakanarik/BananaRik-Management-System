@@ -129,3 +129,26 @@ The public portfolio should use synthetic customer records only. Do not publish 
 ## Project skills
 
 Business process analysis (AS-IS / TO-BE), requirements engineering, ERD and relational modeling, SQL Server, T-SQL stored procedures and transactions, Python, Streamlit, pandas, data visualization, validation testing and technical documentation.
+
+## System Screenshots
+
+### Management Dashboard
+![Dashboard](07_Documentation/01_Dashboard.png)
+
+### Occupancy Calendar
+![Occupancy Calendar](07_Documentation/02_Occupancy_Calendar.png)
+
+### Reservation Management
+![Create Reservation](07_Documentation/03_Create_Reservation.png)
+
+### Payments and Balances
+![Payments](07_Documentation/04_Payments.png)
+
+### Cleaning Tasks
+![Cleaning Tasks](07_Documentation/05_Cleaning_Tasks.png)
+
+### Marketing Analytics
+![Marketing Analytics](07_Documentation/06_Marketing_Analytics.png)
+
+### Expense Management
+![Expenses](07_Documentation/07_Expenses.png)
