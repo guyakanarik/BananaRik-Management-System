@@ -1,0 +1,80 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.1.1 Chrome/132.0.6834.210 Electron/34.3.3 Safari/537.36" version="26.1.1">
+  <diagram id="BananaRik ERD v1" name="BananaRik ERD v1">
+    <mxGraphModel dx="1290" dy="629" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;BananaRik | Relational database schema (MVP)&lt;/b&gt;" style="text;html=1;align=left;fontSize=24;fontColor=#2D4634;" parent="1" vertex="1">
+          <mxGeometry x="40" y="15" width="1400" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Customers" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;Customers&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK customer_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;customer_name NVARCHAR(100) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;phone VARCHAR(20) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;address NVARCHAR(200) NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="40" y="90" width="330" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="MarketingSources" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;MarketingSources&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK source_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;source_name NVARCHAR(50) NOT NULL UNIQUE&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="420" y="90" width="330" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="Cabins" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;Cabins&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK cabin_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;cabin_name NVARCHAR(50) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;is_active BIT NOT NULL DEFAULT 1&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="840" y="90" width="330" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="AvailabilityBlocks" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;AvailabilityBlocks&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK block_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;FK cabin_id INT NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;start_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;end_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;reason NVARCHAR(100) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;notes NVARCHAR(250) NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1230" y="90" width="330" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="Reservations" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;Reservations&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK reservation_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;FK customer_id INT NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;FK source_id INT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;booking_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;check_in DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;check_out DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;total_price DECIMAL(10,2) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;status VARCHAR(20) NOT NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="420" y="280" width="330" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="Payments" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;Payments&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK payment_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;FK reservation_id INT NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;payment_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;amount DECIMAL(10,2) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;payment_type VARCHAR(20) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;payment_method NVARCHAR(30) NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="40" y="300" width="330" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="ReservationCabins" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;ReservationCabins&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK, FK reservation_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK, FK cabin_id INT&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="840" y="300" width="330" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="CleaningTasks" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;CleaningTasks&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK cleaning_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;FK cabin_id INT NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;FK* reservation_id INT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;scheduled_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;status VARCHAR(20) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;assigned_to NVARCHAR(100) NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;completed_at DATETIME2 NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;notes NVARCHAR(250) NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="840" y="540" width="330" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="Pricing" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;Pricing&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK pricing_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;period_name NVARCHAR(50) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;start_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;end_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;day_type VARCHAR(20) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;nightly_price DECIMAL(10,2) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;priority INT NOT NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="40" y="570" width="330" height="201" as="geometry" />
+        </mxCell>
+        <mxCell id="Expenses" value="&lt;div style=&quot;font-size:15px;font-weight:bold;background-color:#DDE9DB;padding:5px;&quot;&gt;Expenses&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;PK expense_id INT&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;expense_date DATE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;category NVARCHAR(50) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;amount DECIMAL(10,2) NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:3px 5px;color:#26382b;&quot;&gt;description NVARCHAR(250) NULL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#68836c;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="420" y="570" width="330" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.1;" parent="1" source="Customers" target="Reservations" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395" y="150" />
+              <mxPoint x="395" y="302" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="MarketingSources" target="Reservations" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="Reservations" target="Payments" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERoneToMany;startFill=0;endFill=0;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" parent="1" source="Reservations" target="ReservationCabins" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="Cabins" target="ReservationCabins" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.35;" parent="1" source="Cabins" target="AvailabilityBlocks" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1;exitY=0.85;entryX=1;entryY=0.3;" parent="1" source="Cabins" target="CleaningTasks" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="183" />
+              <mxPoint x="1200" y="607" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#657568;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="ReservationCabins" target="CleaningTasks" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;Key and constraints&lt;/b&gt;&lt;br&gt;PK = primary key; FK = foreign key.&lt;br&gt;Identity PKs are INT NOT NULL; ReservationCabins uses a composite PK.&lt;br&gt;* CleaningTasks references ReservationCabins by (reservation_id, cabin_id); only linked rows are unique for this pair.&lt;br&gt;Pricing and Expenses are independent tables." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#F5F4EB;strokeColor=#CEC8B7;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1230" y="335" width="330" height="235" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
